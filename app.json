@@ -8,7 +8,10 @@
     "scheme": "intervalfire",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.intervalfire.app"
+      "bundleIdentifier": "com.intervalfire.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +21,13 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.intervalfire.app"
+      "package": "com.intervalfire.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "web": {
       "output": "static",
@@ -49,6 +58,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "57558aca-1600-4d89-9544-3abe1b816b52"
+      }
+    },
+    "owner": "michaeljlarssons-team"
   }
 }

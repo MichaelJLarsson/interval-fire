@@ -37,8 +37,8 @@ import {
   stepTime,
   stepWarmup,
   totalSecs,
-  WorkoutType,
   WORKOUT_TYPE_META,
+  WorkoutType,
 } from '@/constants/presets'
 import { Colors, Fonts, FontSizes, Radii, Spacing } from '@/constants/theme'
 import { requestAppleHealthAuthorization } from '@/lib/appleHealth'
@@ -58,7 +58,6 @@ const DEFAULT: Preset = {
   warmupSecs: 0,
   cooldownSecs: 0,
 }
-
 
 export default function BuildScreen() {
   const router = useRouter()
