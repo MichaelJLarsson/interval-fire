@@ -43,6 +43,46 @@ Two paths: **Path A** (local USB build, free) for fast iteration; **Path B** (EA
 
 ---
 
+## Release build for App Store screenshots (no dev tools button)
+
+Debug builds show the Expo dev client's floating tools button, which ends up in screenshots. A Release build has no dev menu or tools button, bundles the JS, and runs at production speed. No TestFlight needed.
+
+1. Build and run a Release build on a simulator that matches App Store Connect's required size (6.9" iPhone):
+
+   ```bash
+   npx expo run:ios --configuration Release --device "iPhone 17 Pro Max"
+   ```
+
+   Run `xcrun simctl list devices` if the simulator name isn't matched.
+
+2. Set a clean status bar (9:41, full battery and signal):
+
+   ```bash
+   xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3
+   ```
+
+3. Capture screenshots:
+
+   ```bash
+   xcrun simctl io booted screenshot ~/Desktop/home.png
+   ```
+
+   Cmd+S in the Simulator also saves a screenshot to the Desktop.
+
+4. Reset the status bar when done:
+
+   ```bash
+   xcrun simctl status_bar booted clear
+   ```
+
+Tips:
+
+- The seeded mock history in `historyStore` populates the home and stats screens on a fresh install.
+- The Timer and Complete screens allow landscape. Rotate the simulator with Cmd+←/→ for landscape shots.
+- To keep a Debug build instead, open the dev menu (Cmd+D) and turn off **Tools button**. This isn't available in Expo Go.
+
+---
+
 ## Path B — TestFlight via EAS Build (release-equivalent)
 
 This is the correct pre-App-Store validation step — same build pipeline, same signing, same certificate as production.
