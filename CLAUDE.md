@@ -55,7 +55,7 @@ Drift-corrected `setTimeout` loop (1 s base). On each tick it calls `advance()`:
 
 1. Decrements `secondsLeft` via `workoutStore.tick()`.
 2. When `secondsLeft` hits 0, transitions phase: `prep → work`, `work → rest`, `rest → work` (incrementing round), or records the workout and calls `onComplete()`.
-3. Audio cues via `useAudio` (frequency beeps + `expo-speech` announcements) and haptics via `useHaptics`, both gated by settings toggles.
+3. Audio cues via `useAudio` (a countdown tick plus pre-recorded voice clips from `assets/voice/`, both played with `expo-audio`) and haptics via `useHaptics`, both gated by settings toggles.
 4. On completion, calculates elapsed time, constructs a `WorkoutRecord` with estimated kcal, and calls `historyStore.addRecord()` before navigating away.
 
 Drift correction: each tick schedules the next with `max(0, nextTickRef - Date.now() + 1000)` to compensate for JS event-loop jitter.
@@ -117,4 +117,4 @@ Enforced by `eslint-plugin-simple-import-sort`. Always group imports in this ord
 - Mock history data is loaded by default in `historyStore` for local development; clearing AsyncStorage removes it.
 - Animations use `react-native-reanimated` (spring + timing); the `FlashOverlay` component fires on every phase transition. Write shared values with `sv.set(x)` (not `sv.value = x`, which the React Compiler lint rules reject) and call JS from worklets with `scheduleOnRN` from `react-native-worklets` (not the deprecated `runOnJS`).
 - Expo Router ships its own copy of React Navigation. Import navigation hooks (`usePreventRemove`, `useFocusEffect`, `useNavigation`, …) from `expo-router`, never from `@react-navigation/*` — those packages can't see the router's navigator and throw at runtime.
-- Tests live in `__tests__/` subdirectories adjacent to the code they test; mocks for `async-storage`, `expo-haptics`, and `expo-speech` are in `src/__mocks__/`.
+- Tests live in `__tests__/` subdirectories adjacent to the code they test; mocks for `async-storage`, `expo-audio`, `expo-haptics`, `expo-screen-orientation`, and `@kingstinct/react-native-healthkit` are in `src/__mocks__/`. `@testing-library/react-native` v14 is async: `await renderHook(...)` and `await act(...)`.

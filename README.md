@@ -48,7 +48,7 @@ See [CLAUDE.md](./CLAUDE.md) for the full architecture reference (routing, state
 
 ## Testing
 
-Unit tests run on [Jest](https://jestjs.io) via `jest-expo`. Tests live in `__tests__/` subdirectories adjacent to the code they test; mocks for `async-storage`, `expo-haptics`, `expo-speech`, and `@kingstinct/react-native-healthkit` are in `src/__mocks__/`.
+Unit tests run on [Jest](https://jestjs.io) via `jest-expo`. Tests live in `__tests__/` subdirectories adjacent to the code they test; mocks for `async-storage`, `expo-audio`, `expo-haptics`, `expo-screen-orientation`, and `@kingstinct/react-native-healthkit` are in `src/__mocks__/`.
 
 ```bash
 npm test                                          # run the full suite
