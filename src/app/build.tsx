@@ -11,9 +11,8 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router'
+import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from 'expo-router'
 
-import { usePreventRemove } from '@react-navigation/native'
 import Animated, {
   Easing,
   runOnJS,
