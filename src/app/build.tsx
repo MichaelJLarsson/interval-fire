@@ -15,11 +15,11 @@ import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router'
 
 import Animated, {
   Easing,
-  runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated'
+import { scheduleOnRN } from 'react-native-worklets'
 
 import Stepper from '@/components/build/Stepper'
 import CTAButton from '@/components/shared/CTAButton'
@@ -123,7 +123,7 @@ export default function BuildScreen() {
     } else {
       open.set(
         withTiming(0, timingConfig, () => {
-          runOnJS(setShowMore)(false)
+          scheduleOnRN(setShowMore, false)
         }),
       )
     }

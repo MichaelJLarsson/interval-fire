@@ -21,7 +21,7 @@ npx jest src/store/__tests__/workoutStore.test.ts
 
 ## Architecture
 
-**Interval Fire** is a React Native interval/HIIT timer app built with Expo SDK 55, expo-router (file-based routing), and TypeScript (strict mode).
+**Interval Fire** is a React Native interval/HIIT timer app built with Expo SDK 58 (React Native 0.88), expo-router (file-based routing), and TypeScript (strict mode).
 
 ### Path aliases
 
@@ -115,5 +115,6 @@ Enforced by `eslint-plugin-simple-import-sort`. Always group imports in this ord
 - Portrait orientation only, except the Timer and Complete screens, which allow free rotation into landscape (`useOrientationLock`); every other screen re-locks to portrait on entry/exit.
 - Derived/computed values (streak, weekly minutes, kcal) are standalone selector functions, not embedded in store state.
 - Mock history data is loaded by default in `historyStore` for local development; clearing AsyncStorage removes it.
-- Animations use `react-native-reanimated` (spring + timing); the `FlashOverlay` component fires on every phase transition.
+- Animations use `react-native-reanimated` (spring + timing); the `FlashOverlay` component fires on every phase transition. Write shared values with `sv.set(x)` (not `sv.value = x`, which the React Compiler lint rules reject) and call JS from worklets with `scheduleOnRN` from `react-native-worklets` (not the deprecated `runOnJS`).
+- Expo Router ships its own copy of React Navigation. Import navigation hooks (`usePreventRemove`, `useFocusEffect`, `useNavigation`, …) from `expo-router`, never from `@react-navigation/*` — those packages can't see the router's navigator and throw at runtime.
 - Tests live in `__tests__/` subdirectories adjacent to the code they test; mocks for `async-storage`, `expo-haptics`, and `expo-speech` are in `src/__mocks__/`.

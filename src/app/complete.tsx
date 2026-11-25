@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 
 import Animated, {
-  runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -11,6 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import Svg, { Circle, Path } from 'react-native-svg'
+import { scheduleOnRN } from 'react-native-worklets'
 
 import { ConfettiExplosion } from '@/components/complete/ConfettiExplosion'
 import CTAButton from '@/components/shared/CTAButton'
@@ -74,7 +74,7 @@ export default function CompleteScreen() {
     checkOpacity.set(
       withTiming(1, { duration: 300 }, (finished) => {
         if (finished) {
-          runOnJS(triggerExplosion)()
+          scheduleOnRN(triggerExplosion)
         }
       }),
     )
