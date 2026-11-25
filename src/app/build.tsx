@@ -8,6 +8,7 @@ import {
   Switch,
   Text,
   TextInput,
+  type TextInputInstance,
   View,
 } from 'react-native'
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router'
@@ -86,7 +87,7 @@ export default function BuildScreen() {
   const skipRemovePromptRef = useRef(false)
   const isEditing = !!existingPreset
   const [isNameEditing, setIsNameEditing] = useState(!isEditing)
-  const nameInputRef = useRef<TextInput>(null)
+  const nameInputRef = useRef<TextInputInstance>(null)
   const nameSnapshotRef = useRef<string | null>(null)
   const isApplyingNameRef = useRef(false)
   const [showMore, setShowMore] = useState(false)

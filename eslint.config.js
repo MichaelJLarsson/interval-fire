@@ -27,6 +27,12 @@ module.exports = defineConfig([
         },
       ],
       'simple-import-sort/exports': 'error',
+      // React Compiler rules added by eslint-config-expo 58. Existing code
+      // predates them; re-enable once the flagged code has been refactored.
+      'react-hooks/refs': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-hooks/immutability': 'warn',
+      'react-hooks/set-state-in-effect': 'warn',
     },
   },
 ])

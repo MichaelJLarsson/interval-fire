@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import {
+  Animated,
+  Pressable,
+  ScrollView,
+  type ScrollViewInstance,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
 import { useFocusEffect, useRouter } from 'expo-router'
 
 import PresetCarousel from '@/components/home/PresetCarousel'
@@ -31,7 +39,7 @@ export default function HomeScreen() {
     }
   }, [presets, selectedId])
 
-  const scrollRef = useRef<ScrollView>(null)
+  const scrollRef = useRef<ScrollViewInstance>(null)
   const moreStatsScale = useRef(new Animated.Value(1)).current
   const streak = computeStreak(records)
 

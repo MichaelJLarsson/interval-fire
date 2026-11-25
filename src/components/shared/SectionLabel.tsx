@@ -1,11 +1,11 @@
 import React from 'react'
-import { StyleSheet, Text, TextStyle } from 'react-native'
+import { StyleProp, StyleSheet, Text, TextStyle } from 'react-native'
 
 import { Colors, FontSizes } from '@/constants/theme'
 
 interface Props {
   children: string
-  style?: TextStyle
+  style?: StyleProp<TextStyle>
 }
 
 export default function SectionLabel({ children, style }: Props) {
