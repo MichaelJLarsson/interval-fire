@@ -99,16 +99,18 @@ export default function TimerRing({
 
   useEffect(() => {
     if (isPulsing) {
-      scale.value = withRepeat(
-        withSequence(
-          withTiming(1.028, { duration: 600, easing: Easing.inOut(Easing.ease) }),
-          withTiming(1, { duration: 600, easing: Easing.inOut(Easing.ease) }),
+      scale.set(
+        withRepeat(
+          withSequence(
+            withTiming(1.028, { duration: 600, easing: Easing.inOut(Easing.ease) }),
+            withTiming(1, { duration: 600, easing: Easing.inOut(Easing.ease) }),
+          ),
+          -1,
+          false,
         ),
-        -1,
-        false,
       )
     } else {
-      scale.value = withTiming(1, { duration: 200 })
+      scale.set(withTiming(1, { duration: 200 }))
     }
   }, [isPulsing, scale])
 
@@ -117,14 +119,14 @@ export default function TimerRing({
     if (lastPhase.current !== phase) {
       lastPhase.current = phase
       cancelAnimation(dashOffset)
-      dashOffset.value = target
+      dashOffset.set(target)
       return
     }
     if (isPaused) {
       cancelAnimation(dashOffset)
       return
     }
-    dashOffset.value = withTiming(target, { duration: 1000, easing: Easing.linear })
+    dashOffset.set(withTiming(target, { duration: 1000, easing: Easing.linear }))
   }, [progress, phase, isPaused, dashOffset])
 
   const svgStyle = useAnimatedStyle(() => ({

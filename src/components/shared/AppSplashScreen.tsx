@@ -21,8 +21,8 @@ export default function AppSplashScreen({ onLayout }: Props) {
   const scale = useSharedValue(0.85)
 
   useEffect(() => {
-    opacity.value = withTiming(1, { duration: 400, easing: Easing.out(Easing.quad) })
-    scale.value = withTiming(1, { duration: 400, easing: Easing.out(Easing.back(1.2)) })
+    opacity.set(withTiming(1, { duration: 400, easing: Easing.out(Easing.quad) }))
+    scale.set(withTiming(1, { duration: 400, easing: Easing.out(Easing.back(1.2)) }))
   }, [opacity, scale])
 
   const flameAnimatedStyle = useAnimatedStyle(() => ({

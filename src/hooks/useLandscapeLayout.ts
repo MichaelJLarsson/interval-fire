@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useWindowDimensions } from 'react-native'
 
 /**
@@ -14,12 +14,11 @@ import { useWindowDimensions } from 'react-native'
  */
 export function useLandscapeLayout() {
   const { width, height } = useWindowDimensions()
-  const [frozen, setFrozen] = useState(false)
-  const isLandscapeRef = useRef(width > height)
+  const [frozenIsLandscape, setFrozenIsLandscape] = useState<boolean | null>(null)
+  const liveIsLandscape = width > height
 
-  if (!frozen) {
-    isLandscapeRef.current = width > height
+  return {
+    isLandscape: frozenIsLandscape ?? liveIsLandscape,
+    freezeLandscape: () => setFrozenIsLandscape((current) => current ?? liveIsLandscape),
   }
-
-  return { isLandscape: isLandscapeRef.current, freezeLandscape: () => setFrozen(true) }
 }

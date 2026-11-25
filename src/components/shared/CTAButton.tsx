@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useState } from 'react'
 import { Animated, Pressable, StyleSheet, Text, ViewStyle } from 'react-native'
 
 import { Colors, Fonts, FontSizes, Radii } from '@/constants/theme'
@@ -13,7 +13,7 @@ interface Props {
 
 export default function CTAButton({ label, variant = 'filled', icon, onPress, style }: Props) {
   const isFilled = variant === 'filled'
-  const scale = useRef(new Animated.Value(1)).current
+  const [scale] = useState(() => new Animated.Value(1))
 
   const onPressIn = () => {
     Animated.spring(scale, {

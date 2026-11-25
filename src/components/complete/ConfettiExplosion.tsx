@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import Animated, {
@@ -41,25 +41,31 @@ const ConfettiPiece = ({
 }) => {
   const progress = useSharedValue(0)
 
-  // Random direction
-  const angle = Math.random() * Math.PI * 2
-  // Speed now scales the distance directly, independent of duration
-  const distance = (40 + Math.random() * 140) * speed
-  const rotation = Math.random() * 360
+  // Rolled once per piece so re-renders don't reshuffle its trajectory.
+  const [randomTraits] = useState(() => ({
+    angle: Math.random() * Math.PI * 2,
+    distanceFactor: 40 + Math.random() * 140,
+    rotation: Math.random() * 360,
+    size: 6 + Math.random() * 6,
+    durationFactor: 0.8 + Math.random() * 0.4,
+    delay: Math.random() * 200,
+  }))
+  const { angle, rotation, size, delay } = randomTraits
+  // Speed scales the distance directly, independent of duration
+  const distance = randomTraits.distanceFactor * speed
   const color = CONFETTI_COLORS[index % CONFETTI_COLORS.length]
-  const size = 6 + Math.random() * 6
-
-  // Duration now strictly scales the animation time
-  const duration = baseDuration * (0.8 + Math.random() * 0.4)
-  const delay = Math.random() * 200
+  // Duration strictly scales the animation time
+  const duration = baseDuration * randomTraits.durationFactor
 
   useEffect(() => {
-    progress.value = withDelay(
-      delay,
-      withTiming(1, {
-        duration,
-        easing: Easing.out(Easing.quad),
-      }),
+    progress.set(
+      withDelay(
+        delay,
+        withTiming(1, {
+          duration,
+          easing: Easing.out(Easing.quad),
+        }),
+      ),
     )
   }, [delay, duration, progress])
 

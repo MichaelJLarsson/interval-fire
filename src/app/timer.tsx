@@ -54,6 +54,9 @@ export default function TimerScreen() {
     }
   }, [active])
 
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions()
+  const { isLandscape, freezeLandscape } = useLandscapeLayout()
+
   const handleComplete = (preset: Preset, elapsedSecs: number, roundsCompleted: number) => {
     setFlashPhase('finish')
     freezeLandscape()
@@ -71,8 +74,6 @@ export default function TimerScreen() {
   }
 
   const { skip } = useTimer(handleComplete)
-  const { width: windowWidth, height: windowHeight } = useWindowDimensions()
-  const { isLandscape, freezeLandscape } = useLandscapeLayout()
 
   if (!active) return null
 

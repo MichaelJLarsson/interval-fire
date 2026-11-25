@@ -43,10 +43,10 @@ function usePressScale() {
     transform: [{ scale: scale.value }],
   }))
   const onPressIn = useCallback(() => {
-    scale.value = withTiming(0.95, { duration: 100 })
+    scale.set(withTiming(0.95, { duration: 100 }))
   }, [scale])
   const onPressOut = useCallback(() => {
-    scale.value = withTiming(1, { duration: 100 })
+    scale.set(withTiming(1, { duration: 100 }))
   }, [scale])
   return { animStyle, onPressIn, onPressOut }
 }
@@ -57,7 +57,7 @@ function PresetCard({ item, active, dragging, onSelect, onPlay, onEdit }: Preset
   const editPress = usePressScale()
 
   useEffect(() => {
-    progress.value = withTiming(active ? 1 : 0, { duration: 180 })
+    progress.set(withTiming(active ? 1 : 0, { duration: 180 }))
   }, [active, progress])
 
   const animatedStyle = useAnimatedStyle(() => {
@@ -156,7 +156,7 @@ export default function PresetCarousel({ presets, selectedId, onSelect, onPlay, 
 
   const onScroll = (e: any) => {
     const offsetX = e.nativeEvent.contentOffset.x
-    scrollX.value = offsetX
+    scrollX.set(offsetX)
     const idx = Math.round(offsetX / (CARD_W + CARD_GAP))
     const clamped = Math.max(0, Math.min(presets.length - 1, idx))
     if (clamped !== lastSnappedIndex.current) {
@@ -166,18 +166,18 @@ export default function PresetCarousel({ presets, selectedId, onSelect, onPlay, 
   }
 
   const onScrollBeginDrag = () => {
-    cardScale.value = withTiming(0.96, { duration: 150 })
-    dragging.value = withTiming(1, { duration: 150 })
+    cardScale.set(withTiming(0.96, { duration: 150 }))
+    dragging.set(withTiming(1, { duration: 150 }))
   }
 
   const onScrollEndDrag = () => {
-    cardScale.value = withTiming(1, { duration: 250, easing: Easing.out(Easing.quad) })
-    dragging.value = withTiming(0, { duration: 250, easing: Easing.out(Easing.quad) })
+    cardScale.set(withTiming(1, { duration: 250, easing: Easing.out(Easing.quad) }))
+    dragging.set(withTiming(0, { duration: 250, easing: Easing.out(Easing.quad) }))
   }
 
   const onMomentumScrollEnd = () => {
-    cardScale.value = withTiming(1, { duration: 250, easing: Easing.out(Easing.quad) })
-    dragging.value = withTiming(0, { duration: 250, easing: Easing.out(Easing.quad) })
+    cardScale.set(withTiming(1, { duration: 250, easing: Easing.out(Easing.quad) }))
+    dragging.set(withTiming(0, { duration: 250, easing: Easing.out(Easing.quad) }))
   }
 
   const scaleStyle = useAnimatedStyle(() => ({

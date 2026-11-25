@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { Preset } from '@/constants/presets'
 import { saveWorkoutToAppleHealth } from '@/lib/appleHealth'
@@ -113,7 +113,11 @@ export function useTimer(
     scheduleTick()
   }, [advancePhase, scheduleTick, tick, speak, playTick])
 
-  advanceRef.current = advance
+  // Keep the scheduled-tick trampoline pointing at the latest `advance`.
+  // Layout effect so it's updated synchronously after commit, before any timer fires.
+  useLayoutEffect(() => {
+    advanceRef.current = advance
+  }, [advance])
 
   const skip = useCallback(() => {
     if (intervalRef.current) clearTimeout(intervalRef.current)

@@ -60,8 +60,8 @@ export default function CompleteScreen() {
     setExplosions((prev) => [...prev, { id }])
 
     // Re-trigger the spring animation for the checkmark
-    checkScale.value = 0.8
-    checkScale.value = withSpring(1, { damping: 10, stiffness: 200 })
+    checkScale.set(0.8)
+    checkScale.set(withSpring(1, { damping: 10, stiffness: 200 }))
 
     // Cleanup explosion after it finishes
     setTimeout(() => {
@@ -70,13 +70,15 @@ export default function CompleteScreen() {
   }, [checkScale])
 
   useEffect(() => {
-    checkScale.value = withSpring(1, { damping: 10, stiffness: 200 })
-    checkOpacity.value = withTiming(1, { duration: 300 }, (finished) => {
-      if (finished) {
-        runOnJS(triggerExplosion)()
-      }
-    })
-    contentOpacity.value = withDelay(350, withTiming(1, { duration: 400 }))
+    checkScale.set(withSpring(1, { damping: 10, stiffness: 200 }))
+    checkOpacity.set(
+      withTiming(1, { duration: 300 }, (finished) => {
+        if (finished) {
+          runOnJS(triggerExplosion)()
+        }
+      }),
+    )
+    contentOpacity.set(withDelay(350, withTiming(1, { duration: 400 })))
   }, [checkOpacity, checkScale, contentOpacity, triggerExplosion])
 
   const checkStyle = useAnimatedStyle(() => ({

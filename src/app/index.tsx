@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import {
   Animated,
   Pressable,
@@ -29,18 +29,12 @@ export default function HomeScreen() {
   const { startWorkout } = useWorkoutStore()
   const { records } = useHistoryStore()
   const presets = usePresetsStore((s) => s.presets)
-  const [selectedId, setSelectedId] = useState<string | null>(presets[0]?.id ?? null)
-
-  useEffect(() => {
-    if (presets.length === 0) {
-      if (selectedId !== null) setSelectedId(null)
-    } else if (!presets.some((p) => p.id === selectedId)) {
-      setSelectedId(presets[0].id)
-    }
-  }, [presets, selectedId])
+  const [chosenId, setChosenId] = useState<string | null>(presets[0]?.id ?? null)
+  // Fall back to the first preset when the chosen one was deleted (or none chosen yet).
+  const selectedId = presets.some((p) => p.id === chosenId) ? chosenId : (presets[0]?.id ?? null)
 
   const scrollRef = useRef<ScrollViewInstance>(null)
-  const moreStatsScale = useRef(new Animated.Value(1)).current
+  const [moreStatsScale] = useState(() => new Animated.Value(1))
   const streak = computeStreak(records)
 
   useFocusEffect(
@@ -80,7 +74,7 @@ export default function HomeScreen() {
           <PresetCarousel
             presets={presets}
             selectedId={selectedId ?? ''}
-            onSelect={(p) => setSelectedId(p.id)}
+            onSelect={(p) => setChosenId(p.id)}
             onPlay={handlePlay}
             onEdit={handleEdit}
           />

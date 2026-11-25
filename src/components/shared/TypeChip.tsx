@@ -54,10 +54,10 @@ export default function TypeChip({
     <Animated.View style={[{ flex: 1 }, scaleStyle]}>
       <Pressable
         onPressIn={() => {
-          scale.value = withTiming(0.93, { duration: 100, easing: Easing.out(Easing.ease) })
+          scale.set(withTiming(0.93, { duration: 100, easing: Easing.out(Easing.ease) }))
         }}
         onPressOut={() => {
-          scale.value = withTiming(1, { duration: 120, easing: Easing.out(Easing.ease) })
+          scale.set(withTiming(1, { duration: 120, easing: Easing.out(Easing.ease) }))
         }}
         onPress={onPress}
         style={[styles.chip, selectedColors, style]}

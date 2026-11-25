@@ -83,7 +83,7 @@ export default function BuildScreen() {
   const deletePreset = usePresetsStore((s) => s.deletePreset)
 
   const [p, setP] = useState<Preset>(() => existingPreset ?? { ...DEFAULT })
-  const initialPresetRef = useRef<Preset>(existingPreset ?? { ...DEFAULT })
+  const [initialPreset] = useState<Preset>(() => existingPreset ?? { ...DEFAULT })
   const skipRemovePromptRef = useRef(false)
   const isEditing = !!existingPreset
   const [isNameEditing, setIsNameEditing] = useState(!isEditing)
@@ -118,14 +118,16 @@ export default function BuildScreen() {
   const toggleMore = useCallback(() => {
     const timingConfig = { duration: 300, easing: Easing.out(Easing.ease) }
     const willOpen = !showMore
-    chevronRotation.value = withTiming(willOpen ? 1 : 0, timingConfig)
+    chevronRotation.set(withTiming(willOpen ? 1 : 0, timingConfig))
     if (willOpen) {
       setShowMore(true)
-      open.value = withTiming(1, timingConfig)
+      open.set(withTiming(1, timingConfig))
     } else {
-      open.value = withTiming(0, timingConfig, () => {
-        runOnJS(setShowMore)(false)
-      })
+      open.set(
+        withTiming(0, timingConfig, () => {
+          runOnJS(setShowMore)(false)
+        }),
+      )
     }
   }, [showMore, chevronRotation, open])
 
@@ -175,7 +177,7 @@ export default function BuildScreen() {
     router.push('/timer')
   }
 
-  const initial = initialPresetRef.current
+  const initial = initialPreset
   const hasUnsavedChanges =
     p.name !== initial.name ||
     p.type !== initial.type ||

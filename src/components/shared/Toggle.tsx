@@ -26,7 +26,7 @@ export default function Toggle({ children, on, onPress, height = 24 }: Props) {
 
   const v = useSharedValue(on ? 1 : 0)
   useEffect(() => {
-    v.value = withTiming(on ? 1 : 0, { duration: 220, easing: Easing.out(Easing.cubic) })
+    v.set(withTiming(on ? 1 : 0, { duration: 220, easing: Easing.out(Easing.cubic) }))
   }, [on, v])
 
   const trackStyle = useAnimatedStyle(() => ({

@@ -27,8 +27,8 @@ export default function FlashOverlay({ phase }: Props) {
 
   useEffect(() => {
     if (!phase) return
-    bg.value = PHASE_FLASH[phase]
-    opacity.value = withSequence(withTiming(1, { duration: 80 }), withTiming(0, { duration: 600 }))
+    bg.set(PHASE_FLASH[phase])
+    opacity.set(withSequence(withTiming(1, { duration: 80 }), withTiming(0, { duration: 600 })))
   }, [bg, opacity, phase])
 
   const style = useAnimatedStyle(() => ({
