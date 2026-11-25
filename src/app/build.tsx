@@ -11,7 +11,7 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from 'expo-router'
+import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router'
 
 import Animated, {
   Easing,
@@ -61,7 +61,6 @@ const DEFAULT: Preset = {
 
 export default function BuildScreen() {
   const router = useRouter()
-  const navigation = useNavigation()
   const { startWorkout } = useWorkoutStore()
   const {
     audioEnabled,
@@ -83,7 +82,7 @@ export default function BuildScreen() {
 
   const [p, setP] = useState<Preset>(() => existingPreset ?? { ...DEFAULT })
   const [initialPreset] = useState<Preset>(() => existingPreset ?? { ...DEFAULT })
-  const skipRemovePromptRef = useRef(false)
+  const [isLeaving, setIsLeaving] = useState(false)
   const isEditing = !!existingPreset
   const [isNameEditing, setIsNameEditing] = useState(!isEditing)
   const nameInputRef = useRef<TextInputInstance>(null)
@@ -162,20 +161,6 @@ export default function BuildScreen() {
     return { ...body, id: newId }
   }
 
-  const handleSave = () => {
-    persist()
-    skipRemovePromptRef.current = true
-    router.back()
-  }
-
-  const handleSaveStart = () => {
-    const saved = persist()
-    skipRemovePromptRef.current = true
-    startWorkout(saved)
-    router.dismiss()
-    router.push('/timer')
-  }
-
   const initial = initialPreset
   const hasUnsavedChanges =
     p.name !== initial.name ||
@@ -187,27 +172,48 @@ export default function BuildScreen() {
     p.warmupSecs !== initial.warmupSecs ||
     p.cooldownSecs !== initial.cooldownSecs
 
-  usePreventRemove(hasUnsavedChanges, ({ data }) => {
-    if (skipRemovePromptRef.current) {
-      navigation.dispatch(data.action)
-      return
-    }
+  // Once the user has chosen to leave (save or discard), stop guarding the screen.
+  // `repeat()` replays the blocked dismiss; `disablePrevention()` unblocks our own navigation.
+  const disablePrevention = usePreventRemove(hasUnsavedChanges && !isLeaving, ({ repeat }) => {
     Alert.alert('Save changes?', 'You have unsaved changes to this workout.', [
       {
         text: 'Discard',
         style: 'destructive',
-        onPress: () => navigation.dispatch(data.action),
+        onPress: () => {
+          setIsLeaving(true)
+          repeat()
+        },
       },
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Save',
         onPress: () => {
           persist()
-          navigation.dispatch(data.action)
+          setIsLeaving(true)
+          repeat()
         },
       },
     ])
   })
+
+  const leaveScreen = () => {
+    setIsLeaving(true)
+    disablePrevention()
+  }
+
+  const handleSave = () => {
+    persist()
+    leaveScreen()
+    router.back()
+  }
+
+  const handleSaveStart = () => {
+    const saved = persist()
+    leaveScreen()
+    startWorkout(saved)
+    router.dismiss()
+    router.push('/timer')
+  }
 
   const handleDelete = () => {
     if (!isEditing || !presetId) return
@@ -218,6 +224,7 @@ export default function BuildScreen() {
         style: 'destructive',
         onPress: () => {
           deletePreset(presetId)
+          leaveScreen()
           router.back()
         },
       },
