@@ -77,9 +77,31 @@ Debug builds show the Expo dev client's floating tools button, which ends up in 
 
 Tips:
 
-- The seeded mock history in `historyStore` populates the home and stats screens on a fresh install.
+- A fresh install has empty history. Seed sample data first (see below) so the home and stats screens have something to show.
 - The Timer and Complete screens allow landscape. Rotate the simulator with Cmd+←/→ for landscape shots.
 - To keep a Debug build instead, open the dev menu (Cmd+D) and turn off **Tools button**. This isn't available in Expo Go.
+
+### Seeding sample workout history (simulator)
+
+`scripts/seed-history.ts` writes 15 sample workouts (6 in the last week, 9 older) straight into the simulator app's AsyncStorage, so the home and stats screens are populated for screenshots.
+
+1. Install and launch the app on the simulator at least once, so its storage folder exists.
+
+2. Run the seeder from the repo root:
+
+   ```bash
+   npm run seed            # seed every booted simulator
+   npm run seed -- clear   # remove all history instead
+   ```
+
+3. Reopen the app. The seeder terminates it first, because the app caches storage in memory.
+
+Notes:
+
+- It replaces any existing history, including real records.
+- It only works on booted iOS simulators (it uses `xcrun simctl`), not physical devices or Android.
+- Run it after each fresh install, since reinstalling the app wipes its storage.
+- The sample data is copied from `generateMockRecords()` in `src/store/historyStore.ts`. Keep the two in sync.
 
 ---
 

@@ -45,7 +45,7 @@ Build and stats are presented as `slide_from_bottom` modals. The root `_layout.t
 Four stores, three persisted via AsyncStorage:
 
 - **workoutStore** — Active workout state (`phase`, `round`, `secondsLeft`, `isPaused`). **Not persisted.** Phases cycle: `prep → work → rest → work → … → complete`.
-- **historyStore** — Completed `WorkoutRecord` entries. Persisted (`interval-fire-history`). Seeded with mock data for development. Derived selectors live **outside** the store as standalone functions: `computeStreak`, `weeklyMinutes`, `estimateKcal`.
+- **historyStore** — Completed `WorkoutRecord` entries. Persisted (`interval-fire-history`). Starts empty; sample data comes from `npm run seed` (see below). Derived selectors live **outside** the store as standalone functions: `computeStreak`, `weeklyMinutes`, `estimateKcal`.
 - **settingsStore** — `audioEnabled`, `voiceEnabled` toggles. Persisted (`interval-fire-settings`). `audioEnabled` gates the work/rest 3-second warning ticks; `voiceEnabled` gates all spoken cues including the prep 3-2-1 countdown.
 - **presetsStore** — User-created `Preset` entries with full CRUD. Persisted (`interval-fire-presets`). Defaults to four `STARTER_PRESETS` from `src/constants/presets.ts`. Generated IDs use format `user-${timestamp}-${random}`.
 
@@ -114,7 +114,7 @@ Enforced by `eslint-plugin-simple-import-sort`. Always group imports in this ord
 - Typed routes enabled (`experiments.typedRoutes: true`) — use typed `router.push` / `<Link href>` paths.
 - Portrait orientation only, except the Timer and Complete screens, which allow free rotation into landscape (`useOrientationLock`); every other screen re-locks to portrait on entry/exit.
 - Derived/computed values (streak, weekly minutes, kcal) are standalone selector functions, not embedded in store state.
-- Mock history data is loaded by default in `historyStore` for local development; clearing AsyncStorage removes it.
+- History starts empty. `npm run seed` (`scripts/seed-history.ts`) writes sample records into the booted iOS simulator's AsyncStorage; `npm run seed -- clear` removes them. The data mirrors `generateMockRecords()` in `historyStore`, so keep the two in sync. See `DEVICE_TESTING.md`.
 - Animations use `react-native-reanimated` (spring + timing); the `FlashOverlay` component fires on every phase transition. Write shared values with `sv.set(x)` (not `sv.value = x`, which the React Compiler lint rules reject) and call JS from worklets with `scheduleOnRN` from `react-native-worklets` (not the deprecated `runOnJS`).
 - Expo Router ships its own copy of React Navigation. Import navigation hooks (`usePreventRemove`, `useFocusEffect`, `useNavigation`, …) from `expo-router`, never from `@react-navigation/*` — those packages can't see the router's navigator and throw at runtime.
 - Tests live in `__tests__/` subdirectories adjacent to the code they test; mocks for `async-storage`, `expo-audio`, `expo-haptics`, `expo-screen-orientation`, and `@kingstinct/react-native-healthkit` are in `src/__mocks__/`. `@testing-library/react-native` v14 is async: `await renderHook(...)` and `await act(...)`.
